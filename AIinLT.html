@@ -1912,19 +1912,25 @@
     }
 
     function initApp() {
-      // Bottom navigation listeners
-      document.querySelectorAll('.nav-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
+      // Delegated bottom navigation listener so Programme and other tabs always switch views reliably
+      const navEl = document.querySelector('nav[aria-label="Primary Navigation"]');
+      if (navEl && !navEl.dataset.bound) {
+        navEl.dataset.bound = 'true';
+        navEl.addEventListener('click', (e) => {
+          const btn = e.target.closest('.nav-btn[data-nav]');
+          if (!btn || !btn.dataset.nav) return;
+          e.preventDefault();
           state.activeTab = btn.dataset.nav;
           renderCurrentView();
           window.scrollTo({ top: 0, behavior: 'smooth' });
         });
-      });
+      }
 
       // Brand title jumps to Home
       document.getElementById('brandHomeBtn')?.addEventListener('click', () => {
         state.activeTab = 'home';
         renderCurrentView();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
       });
 
       // Bottom Scan QR check-in button & modal listeners
@@ -1965,7 +1971,11 @@
       renderCurrentView();
     }
 
-    window.addEventListener('DOMContentLoaded', initApp);
+    if (document.readyState === 'loading') {
+      window.addEventListener('DOMContentLoaded', initApp, { once: true });
+    } else {
+      initApp();
+    }
   </script>
 </body>
 </html>
