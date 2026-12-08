@@ -1,0 +1,2122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AIinLT 2026 — PolyU Summit & Workshops Companion</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif']
+          },
+          colors: {
+            polyu: {
+              crimson: '#9E1B32',
+              crimsonDark: '#7C1326',
+              crimsonLight: '#FDF2F4',
+              gold: '#C59B27',
+              slate: '#1E293B'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Smooth accordion transition and mobile scrollbars */
+    .accordion-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.25s ease-out;
+    }
+    .accordion-item.open .accordion-content {
+      grid-template-rows: 1fr;
+    }
+    .accordion-inner {
+      overflow: hidden;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans antialiased selection:bg-polyu-crimson selection:text-white">
+  <!-- App Container -->
+  <div id="app" class="min-h-screen flex flex-col max-w-4xl mx-auto bg-slate-50 shadow-sm relative">
+
+    <!-- Top Persistent Header -->
+    <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 px-4 py-3">
+      <div class="flex items-center justify-between gap-2">
+        <!-- Brand / Summit Title -->
+        <button id="brandHomeBtn" type="button" class="flex items-center gap-2.5 text-left min-w-0 group focus:outline-none">
+          <div class="w-9 h-9 rounded-xl bg-polyu-crimson text-white flex items-center justify-center font-extrabold text-xs tracking-tight shrink-0 shadow-sm group-hover:bg-polyu-crimsonDark transition">
+            AIinLT
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5">
+              <span class="font-bold text-sm sm:text-base text-slate-900 truncate">AIinLT 2026</span>
+              <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-polyu-crimsonLight text-polyu-crimson">
+                PolyU · 21–24 Jun
+              </span>
+            </div>
+            <p class="text-[11px] text-slate-500 truncate">AI in Learning &amp; Teaching Languages &amp; Subjects</p>
+          </div>
+        </button>
+
+        <!-- Demo Login / User Pill -->
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="loginTriggerBtn" type="button"
+            class="inline-flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold border transition focus:outline-none focus:ring-2 focus:ring-polyu-crimson/40">
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Toast / Status Banner (non-blocking notification) -->
+    <div id="toastBanner" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-opacity duration-200 w-[92%] max-w-md">
+      <div id="toastInner" class="bg-slate-900 text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-2xl shadow-lg flex items-center justify-between gap-3">
+        <span id="toastMessage">Updated</span>
+      </div>
+    </div>
+
+    <!-- Main Scrollable Content Area -->
+    <main id="mainContent" class="flex-1 px-4 pt-4 pb-24">
+      <!-- Views rendered dynamically by JS -->
+    </main>
+
+    <!-- Bottom Navigation Bar (Mobile-First) -->
+    <nav aria-label="Primary Navigation" class="fixed bottom-0 left-0 right-0 z-30 bg-white/95 backdrop-blur border-t border-slate-200">
+      <div class="max-w-4xl mx-auto grid grid-cols-5 px-1 py-1.5">
+        <button data-nav="home" type="button" class="nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-xs font-semibold transition">
+          <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1v-9.5z" />
+          </svg>
+          <span>Home</span>
+        </button>
+
+        <button data-nav="programme" type="button" class="nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-xs font-semibold transition">
+          <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+          </svg>
+          <span>Programme</span>
+        </button>
+
+        <!-- Prominent Bottom Scan QR Check-In Button -->
+        <button id="scanQrBottomBtn" type="button" aria-label="Scan QR to mark attendance"
+          class="flex flex-col items-center justify-center py-1 px-1 rounded-2xl text-xs font-bold bg-polyu-crimson text-white shadow-md hover:bg-polyu-crimsonDark active:scale-95 transition focus:outline-none focus:ring-2 focus:ring-polyu-crimson/40">
+          <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7V5a1 1 0 011-1h2M17 4h2a1 1 0 011 1v2M4 17v2a1 1 0 001 1h2M17 20h2a1 1 0 001-1v-2M8 8h3v3H8V8zm5 0h3v3h-3V8zm-5 5h3v3H8v-3zm5 2h3v1h-3v-1z" />
+          </svg>
+          <span>Scan QR</span>
+        </button>
+
+        <button data-nav="timetable" type="button" class="nav-btn relative flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-xs font-semibold transition">
+          <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
+          </svg>
+          <span>Timetable</span>
+          <span id="timetableBadgeCount" class="hidden absolute top-1 right-1 sm:right-5 px-1.5 py-0.2 text-[10px] font-bold rounded-full bg-polyu-crimson text-white">0</span>
+        </button>
+
+        <button data-nav="resources" type="button" class="nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-xs font-semibold transition">
+          <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+          </svg>
+          <span>Resources</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Attendee Sign-In Modal -->
+    <div id="authModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+      <div class="bg-white w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl p-5 sm:p-6 shadow-2xl border border-slate-100 max-h-[90vh] overflow-y-auto">
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900">Attendee Sign In</h2>
+            <p class="text-xs text-slate-500">Saved locally in your browser (<code class="text-slate-700">localStorage</code>) for static GitHub Pages access</p>
+          </div>
+          <button id="closeAuthModalBtn" type="button" class="p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Active User Card if Signed In -->
+        <div id="activeUserPanel" class="hidden mb-5 p-4 rounded-2xl bg-polyu-crimsonLight border border-polyu-crimson/20">
+          <div class="flex items-center justify-between gap-3">
+            <div>
+              <p class="text-[11px] font-bold uppercase tracking-wider text-polyu-crimson">Signed In Attendee</p>
+              <p id="activeUserName" class="text-base font-bold text-slate-900 mt-0.5"></p>
+              <p id="activeUserMeta" class="text-xs text-slate-600"></p>
+            </div>
+            <button id="signOutDemoBtn" type="button" class="px-3 py-2 rounded-xl bg-white text-polyu-crimson border border-polyu-crimson/30 text-xs font-semibold hover:bg-polyu-crimson hover:text-white transition shrink-0">
+              Sign Out
+            </button>
+          </div>
+        </div>
+
+        <!-- Quick Preset Profiles -->
+        <div class="mb-5">
+          <p class="text-xs font-semibold text-slate-700 mb-2">Quick-Switch Attendee Profiles</p>
+          <div class="grid grid-cols-1 gap-2" id="presetProfilesList">
+            <!-- Rendered via JS -->
+          </div>
+        </div>
+
+        <!-- Custom Name / Email Form -->
+        <form id="customLoginForm" class="space-y-3 border-t border-slate-100 pt-4">
+          <p class="text-xs font-semibold text-slate-700">Or Enter Attendee Details</p>
+          <div>
+            <label for="demoNameInput" class="block text-xs font-medium text-slate-600 mb-1">Full Name</label>
+            <input id="demoNameInput" type="text" required placeholder="e.g., Mei Ling Chan"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-polyu-crimson/40 focus:border-polyu-crimson" />
+          </div>
+          <div>
+            <label for="demoEmailInput" class="block text-xs font-medium text-slate-600 mb-1">Email</label>
+            <input id="demoEmailInput" type="email" required placeholder="e.g., meiling.chan@polyu.edu.hk"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-polyu-crimson/40 focus:border-polyu-crimson" />
+          </div>
+          <div>
+            <label for="demoRoleInput" class="block text-xs font-medium text-slate-600 mb-1">Role / Affiliation</label>
+            <input id="demoRoleInput" type="text" placeholder="e.g., Secondary English Teacher · Hong Kong"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-polyu-crimson/40 focus:border-polyu-crimson" />
+          </div>
+          <button type="submit" class="w-full py-3 rounded-xl bg-polyu-crimson hover:bg-polyu-crimsonDark text-white text-sm font-semibold shadow-sm transition">
+            Sign In &amp; Open Timetable
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Interactive QR Check-In Modal -->
+    <div id="qrCheckInModal" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+      <div class="bg-white w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl p-5 sm:p-6 shadow-2xl border border-slate-100 max-h-[92vh] overflow-y-auto space-y-4">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-polyu-crimson">Session Attendance Check-In</span>
+            <h2 class="text-lg font-extrabold text-slate-900">Scan Talk or Workshop QR Code</h2>
+          </div>
+          <button id="closeQrModalBtn" type="button" class="p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Live Camera Scanner Box -->
+        <div class="rounded-2xl bg-slate-950 text-white p-3.5 space-y-3">
+          <div class="relative aspect-video w-full rounded-xl bg-slate-900 overflow-hidden flex items-center justify-center border border-slate-800">
+            <video id="qrCameraVideo" class="hidden w-full h-full object-cover" playsinline muted></video>
+            <div id="qrCameraPlaceholder" class="text-center p-4 space-y-1.5">
+              <div class="w-10 h-10 mx-auto rounded-xl bg-white/10 flex items-center justify-center">
+                <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+              </div>
+              <p id="qrCameraStatusText" class="text-xs font-medium text-slate-300">Camera scanner ready (or use instant QR test codes below)</p>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between gap-2">
+            <button id="toggleCameraBtn" type="button"
+              class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold transition">
+              Start Live Camera
+            </button>
+            <span class="text-[11px] text-slate-400">Codes: <code class="text-slate-200">AIINLT2026-S1</code> … <code class="text-slate-200">S8</code></span>
+          </div>
+        </div>
+
+        <!-- Confirmation Banner After Scanning -->
+        <div id="qrCheckInConfirmation" class="hidden p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-950 space-y-1">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-700">✓ Marked Present &amp; Saved</span>
+            <span id="qrConfTime" class="text-[11px] font-medium text-emerald-700"></span>
+          </div>
+          <p id="qrConfTitle" class="text-sm font-bold text-slate-900"></p>
+          <p id="qrConfMeta" class="text-xs text-slate-700"></p>
+        </div>
+
+        <!-- Manual / Simulated QR Code Input -->
+        <form id="manualQrCodeForm" class="space-y-2">
+          <label for="manualQrInput" class="block text-xs font-semibold text-slate-700">Enter or Paste Session QR Code</label>
+          <div class="flex gap-2">
+            <input id="manualQrInput" type="text" placeholder="e.g., AIINLT2026-S1 or AIINLT2026-S4"
+              class="flex-1 px-3.5 py-2 rounded-xl border border-slate-300 text-sm uppercase focus:outline-none focus:ring-2 focus:ring-polyu-crimson/40 focus:border-polyu-crimson" />
+            <button type="submit"
+              class="px-4 py-2 rounded-xl bg-polyu-crimson hover:bg-polyu-crimsonDark text-white text-xs font-bold transition shrink-0">
+              Check In
+            </button>
+          </div>
+        </form>
+
+        <!-- Simulated Session QR Picker (AIINLT2026-S1 .. S8) -->
+        <div class="space-y-2 pt-2 border-t border-slate-100">
+          <div class="flex items-center justify-between">
+            <p class="text-xs font-semibold text-slate-700">Simulated Room QR Codes (Tap to Simulate Scan)</p>
+            <span class="text-[11px] text-slate-400">Instant check-in</span>
+          </div>
+          <div id="simulatedQrList" class="grid grid-cols-1 gap-2 max-h-56 overflow-y-auto pr-0.5">
+            <!-- Rendered via JS -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * AIinLT 2026 Static Mobile Prototype
+     * Self-contained client-side application designed for GitHub Pages.
+     * Uses localStorage for demo user session, bookmarked sessions, and attended check-ins.
+     */
+
+    // =========================================================================
+    // 1. AUTHENTIC & STRUCTURED CONFERENCE DATASET (AIinLT 2026 @ PolyU)
+    // =========================================================================
+    const PRESET_PROFILES = [
+      {
+        id: 'preset-1',
+        name: 'Dr. Clara Wong',
+        email: 'clara.wong@connect.polyu.hk',
+        role: 'Language Curriculum Researcher · Hong Kong'
+      },
+      {
+        id: 'preset-2',
+        name: 'Mr. Kelvin Cheung',
+        email: 'kelvin.cheung@hked-demo.edu.hk',
+        role: 'Secondary Chinese & Putonghua Panel Chair'
+      },
+      {
+        id: 'preset-3',
+        name: 'Sora Takahashi',
+        email: 'sora.t@univ-demo.ac.jp',
+        role: 'EFL & Multimodal AI Practitioner'
+      }
+    ];
+
+    const SESSIONS = [
+      // DAY 1: SUNDAY, 21 JUNE 2026 (Summit)
+      {
+        id: 's-21-01',
+        qrCode: 'AIINLT2026-S1',
+        day: '2026-06-21',
+        dayLabel: 'Jun 21 (Sun)',
+        phase: 'Summit',
+        time: '09:50am – 10:50am',
+        startMinutes: 9 * 60 + 50,
+        endMinutes: 10 * 60 + 50,
+        type: 'Keynote',
+        language: 'English',
+        venue: 'Jockey Club Auditorium, PolyU Campus',
+        title: 'Talking to Computers: Language Learning in Hybrid Communities',
+        speakers: ['Prof. B. Mairéad Pratschke'],
+        affiliation: 'University College Dublin / International Keynote',
+        abstract: 'Explores how learners interact with conversational and generative AI agents within hybrid physical-digital language communities. Examines sociolinguistic authenticity, turn-taking dynamics, and pedagogical designs that cultivate critical agency rather than passive automation.',
+        plainSummary: 'Conversational AI works best when paired with real human interaction and clear classroom goals—helping learners practice dialogue while staying critically aware of how AI responses are shaped.',
+        materials: {
+          slides: 'Available (Summary Notes)',
+          video: 'Recorded Session Available',
+          plainEnglish: 'Included In-Line'
+        },
+        tags: ['Hybrid Learning', 'Conversational AI', 'Sociolinguistics', 'Agency']
+      },
+      {
+        id: 's-21-02',
+        qrCode: 'AIINLT2026-S2',
+        day: '2026-06-21',
+        dayLabel: 'Jun 21 (Sun)',
+        phase: 'Summit',
+        time: '11:15am – 12:30pm',
+        startMinutes: 11 * 60 + 15,
+        endMinutes: 12 * 60 + 30,
+        type: 'Panel',
+        language: 'English',
+        venue: 'Jockey Club Auditorium, PolyU Campus',
+        title: 'AI Across Educational Landscapes: Insights, Challenges, and Knowledge Exchange',
+        speakers: ['Prof. Jenifer Ho (Moderator)', 'Dr. Rickey Lu (Moderator)', 'Invited Summit Panellists'],
+        affiliation: 'Department of English and Communication, The Hong Kong Polytechnic University',
+        abstract: 'Moderated by Prof. Jenifer Ho and Dr. Rickey Lu of PolyU ENGL, this cross-sector panel brings together educators, curriculum leaders, and researchers to examine policy alignment, assessment integrity, equitable access, and knowledge exchange across schools and universities.',
+        plainSummary: 'School and university leaders share practical lessons on balancing AI opportunities with academic integrity, teacher readiness, and fair access across different subjects.',
+        materials: {
+          slides: 'Panel Brief Available',
+          video: 'Recorded Session Available',
+          plainEnglish: 'Included In-Line'
+        },
+        tags: ['Panel Discussion', 'Assessment', 'Policy', 'Cross-Sector']
+      },
+      {
+        id: 's-21-03',
+        qrCode: 'AIINLT2026-S3',
+        day: '2026-06-21',
+        dayLabel: 'Jun 21 (Sun)',
+        phase: 'Summit',
+        time: '02:00pm – 03:00pm',
+        startMinutes: 14 * 60,
+        endMinutes: 15 * 60,
+        type: 'Keynote',
+        language: 'English',
+        venue: 'Jockey Club Auditorium, PolyU Campus',
+        title: 'Corpus Linguistics, Evidence, and AI in Language Education',
+        speakers: ['Prof. Tony McEnery'],
+        affiliation: 'Lancaster University / International Keynote',
+        abstract: 'Investigates how large language models and corpus-based methods intersect in language teaching and research. Highlights empirical verification, frequency and collocation patterns, and why evidence-led inquiry remains essential when evaluating AI-generated language.',
+        plainSummary: 'Corpus data helps teachers check whether AI-generated examples actually match natural language use—grounding AI tools in real evidence rather than guesswork.',
+        materials: {
+          slides: 'Keynote Deck Notes',
+          video: 'Recorded Session Available',
+          plainEnglish: 'Included In-Line'
+        },
+        tags: ['Corpus Linguistics', 'Evidence-Based', 'Collocations']
+      },
+      {
+        id: 's-21-04',
+        qrCode: 'AIINLT2026-S4',
+        day: '2026-06-21',
+        dayLabel: 'Jun 21 (Sun)',
+        phase: 'Summit',
+        time: '04:30pm – 05:30pm',
+        startMinutes: 16 * 60 + 30,
+        endMinutes: 17 * 60 + 30,
+        type: 'Parallel',
+        language: 'English',
+        venue: 'Core Block Teaching Rooms, PolyU Campus',
+        title: 'Professional Agency in the Age of GenAI: What It Means for Language Teachers',
+        speakers: ['Parallel Session Presenter Team'],
+        affiliation: 'AIinLT 2026 Summit Paper Track',
+        abstract: 'Examines how language educators exercise professional agency when adapting curricula, redesigning tasks, and negotiating institutional guidelines around generative AI.',
+        plainSummary: 'Teachers stay in the driver’s seat when they adapt AI tools to fit their students’ needs instead of letting software dictate lesson flow.',
+        materials: {
+          slides: 'PowerPoint Slides Indexed',
+          video: 'Session Notes Available',
+          plainEnglish: 'Included In-Line'
+        },
+        tags: ['Teacher Agency', 'Curriculum', 'Professional Identity']
+      },
+      {
+        id: 's-21-05',
+        day: '2026-06-21',
+        dayLabel: 'Jun 21 (Sun)',
+        phase: 'Summit',
+        time: '04:30pm – 05:30pm',
+        startMinutes: 16 * 60 + 30,
+        endMinutes: 17 * 60 + 30,
+        type: 'Parallel',
+        language: 'Cantonese',
+        venue: 'Core Block Teaching Rooms, PolyU Campus',
+        title: 'GenAI-Mediated Activity Theory: Understanding Pedagogical Shifts in Language Classrooms',
+        speakers: ['Language & AI Research Group'],
+        affiliation: 'AIinLT 2026 Summit Paper Track',
+        abstract: 'Applies Cultural-Historical Activity Theory (CHAT) to trace tensions, new rules, and division of labour when generative AI mediates reading, writing, and speaking activities.',
+        plainSummary: 'Introducing AI changes classroom roles and expectations—mapping those shifts helps teachers spot friction early and design smoother learning tasks.',
+        materials: {
+          slides: 'Summary Available',
+          video: 'Session Notes Available',
+          plainEnglish: 'Included In-Line'
+        },
+        tags: ['Activity Theory', 'Pedagogy', 'Cantonese Track']
+      },
+
+      // DAY 2: MONDAY, 22 JUNE 2026 (Summit)
+      {
+        id: 's-22-01',
+        qrCode: 'AIINLT2026-S5',
+        day: '2026-06-22',
+        dayLabel: 'Jun 22 (Mon)',
+        phase: 'Summit',
+        time: '09:30am – 10:30am',
+        startMinutes: 9 * 60 + 30,
+        endMinutes: 10 * 60 + 30,
+        type: 'Keynote',
+        language: 'English',
+        venue: 'Jockey Club Auditorium, PolyU Campus',
+        title: 'AI-Assisted Language Teaching: Classroom Realities and Learner Outcomes',
+        speakers: ['Prof. Jang Ho Lee'],
+        affiliation: 'Chung-Ang University, Republic of Korea',
+        abstract: 'Presents empirical insights on integrating AI tools into English and language classrooms, focusing on learner engagement, self-regulated learning, and sustainable instructional practices across proficiency levels.',
+        plainSummary: 'Looks at what actually happens in classrooms when students use AI—showing where it boosts practice and where learners still need guided scaffolding.',
+        materials: {
+          slides: 'Keynote Summary Indexed',
+          video: 'Recorded Session Available',
+          plainEnglish: 'Included In-Line'
+        },
+        tags: ['Classroom Research', 'Self-Regulation', 'Language Education']
+      },
+      {
+        id: 's-22-02',
+        day: '2026-06-22',
+        dayLabel: 'Jun 22 (Mon)',
+        phase: 'Summit',
+        time: '11:30am – 12:30pm',
+        startMinutes: 11 * 60 + 30,
+        endMinutes: 12 * 60 + 30,
+        type: 'Parallel',
+        language: 'English',
+        venue: 'Core Block Teaching Rooms, PolyU Campus',
+        title: 'Using Big Data and AI to Look at Small Conversations – The Value of Data in Teaching Conversational English',
+        speakers: ['Conversational Corpus & AI Team'],
+        affiliation: 'AIinLT 2026 Summit Paper Track',
+        abstract: 'Demonstrates how computational analysis of everyday spoken interactions reveals pragmatic markers, repair strategies, and natural turn transitions useful for spoken English instruction.',
+        plainSummary: 'Analyzing short everyday conversations with AI highlights practical speaking habits—like how speakers repair misunderstandings or take turns naturally.',
+        materials: {
+          slides: 'PowerPoint Slides Indexed',
+          video: 'Session Notes Available',
+          plainEnglish: 'Included In-Line'
+        },
+        tags: ['Speaking Skills', 'Conversation Analysis', 'Big Data']
+      },
+      {
+        id: 's-22-03',
+        qrCode: 'AIINLT2026-S6',
+        day: '2026-06-22',
+        dayLabel: 'Jun 22 (Mon)',
+        phase: 'Summit',
+        time: '02:00pm – 03:00pm',
+        startMinutes: 14 * 60,
+        endMinutes: 15 * 60,
+        type: 'Keynote',
+        language: 'English',
+        venue: 'Jockey Club Auditorium, PolyU Campus',
+        title: 'Generative AI in Language Teacher Education: Designing Pedagogically Sound Practice',
+        speakers: ['Prof. Benjamin Luke Moorhouse'],
+        affiliation: 'City University of Hong Kong',
+        abstract: 'Examines how initial and in-service language teacher education can prepare educators to design meaningful AI-supported tasks, evaluate outputs critically, and mentor student teachers.',
+        plainSummary: 'Prepares pre-service and current language teachers not just to click AI buttons, but to design lessons where students think deeply and build real skill.',
+        materials: {
+          slides: 'Keynote Deck Notes',
+          video: 'Recorded Session Available',
+          plainEnglish: 'Included In-Line'
+        },
+        tags: ['Teacher Education', 'Task Design', 'Hong Kong']
+      },
+      {
+        id: 's-22-04',
+        day: '2026-06-22',
+        dayLabel: 'Jun 22 (Mon)',
+        phase: 'Summit',
+        time: '03:15pm – 04:15pm',
+        startMinutes: 15 * 60 + 15,
+        endMinutes: 16 * 60 + 15,
+        type: 'Keynote',
+        language: 'Putonghua',
+        venue: 'Jockey Club Auditorium, PolyU Campus',
+        title: 'Evidence-Based AI Integration & Bilingual/Multilingual Learning Impact',
+        speakers: ['Prof. Alan Chi-keung Cheung', 'Prof. Hongxia Yang'],
+        affiliation: 'Keynote Speakers · AIinLT 2026',
+        abstract: 'Synthesizes large-scale educational evidence and multilingual learning perspectives on how AI-supported instruction influences student achievement, literacy development, and equitable classroom implementation.',
+        plainSummary: 'Reviews research evidence on how AI affects multilingual and subject learning—emphasizing proven teaching methods over hype.',
+        materials: {
+          slides: 'Summary Available',
+          video: 'Recorded Session Available',
+          plainEnglish: 'Included In-Line'
+        },
+        tags: ['Evidence Synthesis', 'Multilingual', 'Putonghua Track']
+      },
+      {
+        id: 's-22-05',
+        day: '2026-06-22',
+        dayLabel: 'Jun 22 (Mon)',
+        phase: 'Summit',
+        time: '04:30pm – 05:30pm',
+        startMinutes: 16 * 60 + 30,
+        endMinutes: 17 * 60 + 30,
+        type: 'Parallel',
+        language: 'English',
+        venue: 'Core Block Teaching Rooms, PolyU Campus',
+        title: 'AI in Language Education — Evidence, Paradigms, and Implications',
+        speakers: ['Summit Closing Synthesis Panel'],
+        affiliation: 'AIinLT 2026 Summit Paper Track',
+        abstract: 'Reviews emerging research paradigms in computer-assisted language learning (CALL) and outlines actionable implications for curriculum designers, researchers, and classroom teachers.',
+        plainSummary: 'Wraps up the two-day summit by connecting research findings to practical next steps for schools, universities, and syllabus planners.',
+        materials: {
+          slides: 'PowerPoint Slides Indexed',
+          video: 'Session Notes Available',
+          plainEnglish: 'Included In-Line'
+        },
+        tags: ['CALL Paradigms', 'Research Synthesis', 'Implications']
+      },
+
+      // DAY 3: TUESDAY, 23 JUNE 2026 (Workshops)
+      {
+        id: 's-23-01',
+        qrCode: 'AIINLT2026-S7',
+        day: '2026-06-23',
+        dayLabel: 'Jun 23 (Tue)',
+        phase: 'Workshops',
+        time: '09:00am – 10:30am',
+        startMinutes: 9 * 60,
+        endMinutes: 10 * 60 + 30,
+        type: 'Workshop',
+        language: 'English',
+        venue: 'PolyU Workshop Lab / Teaching Studio',
+        title: 'The Complete AI Toolkit for Language Teachers: Before, During, and After Class',
+        speakers: ['Practical Workshop Facilitator Team'],
+        affiliation: 'AIinLT 2026 Hands-On Workshop Series',
+        abstract: 'A practical, step-by-step workshop mapping ready-to-use AI workflows across lesson preparation (before class), interactive scaffolding and differentiation (during class), and formative feedback/reflection (after class).',
+        plainSummary: 'Gives teachers a simple before-during-after checklist of AI tasks—saving prep time without losing classroom control or student effort.',
+        materials: {
+          slides: 'PowerPoint Slides Indexed',
+          video: 'Workshop Guide Notes',
+          plainEnglish: 'Included In-Line'
+        },
+        tags: ['Teacher Toolkit', 'Lesson Workflow', 'Hands-On']
+      },
+      {
+        id: 's-23-02',
+        qrCode: 'AIINLT2026-S8',
+        day: '2026-06-23',
+        dayLabel: 'Jun 23 (Tue)',
+        phase: 'Workshops',
+        time: '11:00am – 12:30pm',
+        startMinutes: 11 * 60,
+        endMinutes: 12 * 60 + 30,
+        type: 'Workshop',
+        language: 'English',
+        venue: 'PolyU Workshop Lab / Teaching Studio',
+        title: '“The AI Escape Room”: Unlocking Language Learning with Artificial Intelligence',
+        speakers: ['Alex Ching & Workshop Team'],
+        affiliation: 'ELCHK Lutheran Academy / AIinLT 2026 Workshop',
+        abstract: 'Participants experience and co-design puzzle-driven language escape room challenges powered by AI prompts, clues, and interactive scenarios that motivate reading, problem-solving, and collaboration.',
+        plainSummary: 'Turns language practice into an interactive escape-room game where learners solve clues and collaborate using AI-assisted scenarios.',
+        materials: {
+          slides: 'PowerPoint Slides Indexed',
+          video: 'Activity Blueprint Included',
+          plainEnglish: 'Included In-Line'
+        },
+        tags: ['Gamification', 'Escape Room', 'Engagement']
+      },
+      {
+        id: 's-23-03',
+        day: '2026-06-23',
+        dayLabel: 'Jun 23 (Tue)',
+        phase: 'Workshops',
+        time: '11:00am – 12:30pm',
+        startMinutes: 11 * 60,
+        endMinutes: 12 * 60 + 30,
+        type: 'Workshop',
+        language: 'English',
+        venue: 'PolyU Workshop Room B',
+        title: 'Integrating Teacher, Peer, and AI Feedback in the Writing Classroom: From Contradictions to Coherence',
+        speakers: ['Writing Pedagogy Workshop Team'],
+        affiliation: 'AIinLT 2026 Hands-On Workshop Series',
+        abstract: 'Addresses conflicting advice from AI tools, classmates, and teachers in writing instruction. Provides structured rubrics and sequencing strategies so students synthesize feedback coherently.',
+        plainSummary: 'Helps students make sense of mixed writing advice from AI, peers, and teachers so they revise purposefully instead of getting confused.',
+        materials: {
+          slides: 'PowerPoint Slides Indexed',
+          video: 'Feedback Framework Notes',
+          plainEnglish: 'Included In-Line'
+        },
+        tags: ['Writing Feedback', 'Peer Review', 'Drafting']
+      },
+      {
+        id: 's-23-04',
+        day: '2026-06-23',
+        dayLabel: 'Jun 23 (Tue)',
+        phase: 'Workshops',
+        time: '02:00pm – 03:30pm',
+        startMinutes: 14 * 60,
+        endMinutes: 15 * 60 + 30,
+        type: 'Workshop',
+        language: 'English',
+        venue: 'PolyU Workshop Lab / Teaching Studio',
+        title: 'Empowering Language Educators with Visible AI: From Lesson Planning to AI Literacy',
+        speakers: ['Visible AI Workshop Facilitators'],
+        affiliation: 'AIinLT 2026 Hands-On Workshop Series',
+        abstract: 'Focuses on making AI reasoning, prompt choices, and limitations transparent ("visible") in language lessons so learners build critical AI literacy alongside target language skills.',
+        plainSummary: 'Shows teachers how to open up the "black box" in class so students see how prompts work, spot mistakes, and build AI literacy.',
+        materials: {
+          slides: 'PowerPoint Slides Indexed',
+          video: 'Lesson Prompts Included',
+          plainEnglish: 'Included In-Line'
+        },
+        tags: ['Visible AI', 'AI Literacy', 'Lesson Planning']
+      },
+      {
+        id: 's-23-05',
+        day: '2026-06-23',
+        dayLabel: 'Jun 23 (Tue)',
+        phase: 'Workshops',
+        time: '02:00pm – 03:30pm',
+        startMinutes: 14 * 60,
+        endMinutes: 15 * 60 + 30,
+        type: 'Workshop',
+        language: 'Cantonese',
+        venue: 'PolyU Workshop Room C',
+        title: 'Implementation and Strategies of Integration of GenAI in Secondary School Language Teaching Classrooms',
+        speakers: ['Secondary Curriculum Workshop Team'],
+        affiliation: 'AIinLT 2026 Hands-On Workshop Series',
+        abstract: 'Explores classroom strategies for integrating generative AI into secondary language teaching to support core competencies, reading/writing tasks, and guided learner autonomy.',
+        plainSummary: 'Practical secondary-school strategies for weaving generative AI into language lessons while supporting core curriculum competencies.',
+        materials: {
+          slides: 'PowerPoint Slides Indexed',
+          video: 'Classroom Examples Included',
+          plainEnglish: 'Included In-Line'
+        },
+        tags: ['Secondary School', 'Core Competencies', 'Cantonese Track']
+      },
+      {
+        id: 's-23-06',
+        day: '2026-06-23',
+        dayLabel: 'Jun 23 (Tue)',
+        phase: 'Workshops',
+        time: '04:00pm – 05:30pm',
+        startMinutes: 16 * 60,
+        endMinutes: 17 * 60 + 30,
+        type: 'Workshop',
+        language: 'English',
+        venue: 'PolyU Workshop Lab / Teaching Studio',
+        title: 'Building a Practical Toolkit for Evaluating AI-Generated Language Teaching Materials',
+        speakers: ['Materials Evaluation Workshop Team'],
+        affiliation: 'AIinLT 2026 Hands-On Workshop Series',
+        abstract: 'Guides educators through a practical quality-assurance checklist to audit AI-generated worksheets, reading texts, and quizzes for linguistic accuracy, cultural appropriateness, and level fit.',
+        plainSummary: 'Gives teachers a quick checklist to spot errors, awkward phrasing, or level mismatches before handing AI-made worksheets to students.',
+        materials: {
+          slides: 'PowerPoint Slides Indexed',
+          video: 'Evaluation Rubric Included',
+          plainEnglish: 'Included In-Line'
+        },
+        tags: ['Material Evaluation', 'Quality Assurance', 'Worksheets']
+      },
+
+      // DAY 4: WEDNESDAY, 24 JUNE 2026 (Workshops)
+      {
+        id: 's-24-01',
+        day: '2026-06-24',
+        dayLabel: 'Jun 24 (Wed)',
+        phase: 'Workshops',
+        time: '09:00am – 10:30am',
+        startMinutes: 9 * 60,
+        endMinutes: 10 * 60 + 30,
+        type: 'Workshop',
+        language: 'English',
+        venue: 'PolyU Workshop Lab / Teaching Studio',
+        title: 'Using AI to Facilitate Higher-Order Writing Skills for Secondary Students: Insights from a University English Course',
+        speakers: ['Academic & Secondary Writing Workshop Team'],
+        affiliation: 'AIinLT 2026 Hands-On Workshop Series',
+        abstract: 'Adapts university writing pedagogy to secondary classrooms, using AI for argument mapping, counter-argument stress-testing, and revision reflection rather than ghostwriting essays.',
+        plainSummary: 'Uses AI to help students test arguments and plan structure—building stronger critical thinking rather than letting AI write the essay.',
+        materials: {
+          slides: 'PowerPoint Slides Indexed',
+          video: 'Writing Prompts Included',
+          plainEnglish: 'Included In-Line'
+        },
+        tags: ['Higher-Order Writing', 'Argumentation', 'Secondary to Uni']
+      },
+      {
+        id: 's-24-02',
+        day: '2026-06-24',
+        dayLabel: 'Jun 24 (Wed)',
+        phase: 'Workshops',
+        time: '09:00am – 10:30am',
+        startMinutes: 9 * 60,
+        endMinutes: 10 * 60 + 30,
+        type: 'Workshop',
+        language: 'English',
+        venue: 'PolyU Workshop Room B',
+        title: 'Leveraging Conversational and Multimodal GenAI for Multimodal Production in Language Education',
+        speakers: ['Multimodal Learning Workshop Team'],
+        affiliation: 'AIinLT 2026 Hands-On Workshop Series',
+        abstract: 'Explores student creation of multimodal language projects combining text, voice, visuals, and storyboards with conversational and multimodal generative AI tools.',
+        plainSummary: 'Helps students combine spoken, visual, and written expression in creative language projects using multimodal AI tools.',
+        materials: {
+          slides: 'PowerPoint Slides Indexed',
+          video: 'Project Ideas Included',
+          plainEnglish: 'Included In-Line'
+        },
+        tags: ['Multimodal', 'Speaking & Visuals', 'Student Creation']
+      },
+      {
+        id: 's-24-03',
+        day: '2026-06-24',
+        dayLabel: 'Jun 24 (Wed)',
+        phase: 'Workshops',
+        time: '11:00am – 12:30pm',
+        startMinutes: 11 * 60,
+        endMinutes: 12 * 60 + 30,
+        type: 'Workshop',
+        language: 'English',
+        venue: 'PolyU Workshop Lab / Teaching Studio',
+        title: 'Fostering Self-Directed English Speaking Skills: Critical and Reflective Use of AI Tools',
+        speakers: ['Speaking & Autonomy Workshop Team'],
+        affiliation: 'AIinLT 2026 Hands-On Workshop Series',
+        abstract: 'Demonstrates speaking practice routines using voice/chat AI paired with self-reflection logs so learners monitor pronunciation, fluency, and communication strategies independently.',
+        plainSummary: 'Shows learners how to practice speaking on their own with AI while reflecting on clarity, confidence, and areas to improve.',
+        materials: {
+          slides: 'PowerPoint Slides Indexed',
+          video: 'Speaking Log Template',
+          plainEnglish: 'Included In-Line'
+        },
+        tags: ['Speaking Practice', 'Self-Directed', 'Reflection']
+      },
+      {
+        id: 's-24-04',
+        day: '2026-06-24',
+        dayLabel: 'Jun 24 (Wed)',
+        phase: 'Workshops',
+        time: '11:00am – 12:30pm',
+        startMinutes: 11 * 60,
+        endMinutes: 12 * 60 + 30,
+        type: 'Workshop',
+        language: 'English',
+        venue: 'PolyU Workshop Room C',
+        title: 'From Data to Practice: Leveraging AI for Standards-Aligned Reading and Writing Assessment',
+        speakers: ['Assessment & Literacy Workshop Team'],
+        affiliation: 'AIinLT 2026 Hands-On Workshop Series · Media Literacy Link',
+        abstract: 'Examines how assessment data and AI-assisted diagnostic workflows can align reading and writing tasks with curriculum standards while preserving teacher judgment.',
+        plainSummary: 'Connects reading and writing assessment data to curriculum standards—using AI to spot skill gaps while teachers make final grading decisions.',
+        materials: {
+          slides: 'PowerPoint Slides Indexed',
+          video: 'Media Literacy Reference Link',
+          plainEnglish: 'Included In-Line'
+        },
+        tags: ['Assessment', 'Reading & Writing', 'Standards-Aligned']
+      },
+      {
+        id: 's-24-05',
+        day: '2026-06-24',
+        dayLabel: 'Jun 24 (Wed)',
+        phase: 'Workshops',
+        time: '02:00pm – 03:30pm',
+        startMinutes: 14 * 60,
+        endMinutes: 15 * 60 + 30,
+        type: 'Workshop',
+        language: 'English',
+        venue: 'PolyU Workshop Lab / Teaching Studio',
+        title: 'Motisse: An LLM-based Software Product to Develop One’s Confidence and Pleasure in Writing',
+        speakers: ['Motisse Product & Research Team'],
+        affiliation: 'AIinLT 2026 Closing Workshop',
+        abstract: 'Showcases an LLM-based writing environment designed to lower writing anxiety, nurture enjoyment, and build confidence through supportive iterative drafting.',
+        plainSummary: 'Explores a writing tool aimed at reducing blank-page anxiety and making writing more enjoyable and confidence-building.',
+        materials: {
+          slides: 'PowerPoint Slides Indexed',
+          video: 'Demo Walkthrough Notes',
+          plainEnglish: 'Included In-Line'
+        },
+        tags: ['Writing Confidence', 'LLM Tool', 'Learner Affect']
+      }
+    ];
+
+    const REFERENCE_COLLECTIONS = [
+      {
+        id: 'ref-1',
+        category: 'Summit Highlights',
+        title: 'Keynote Speakers & Invited Panel Overview (21–22 Jun)',
+        summary: 'Consolidated speaker lines, institutional affiliations, and plain-English takeaways from the PolyU Jockey Club Auditorium sessions—including Prof. Jenifer Ho & Dr. Rickey Lu’s panel on AI Across Educational Landscapes.',
+        actionLabel: 'Browse Keynotes & Panel',
+        targetFilter: { day: 'All', type: 'Keynote', lang: 'All', query: '' }
+      },
+      {
+        id: 'ref-2',
+        category: 'Hands-On Workshops',
+        title: 'Practical Teaching Toolkits & Escape Room Activities (23–24 Jun)',
+        summary: 'Searchable workshop abstracts and plain-English summaries covering before/during/after-class toolkits, The AI Escape Room, Visible AI, writing feedback coherence, and Motisse.',
+        actionLabel: 'Browse Workshops',
+        targetFilter: { day: 'All', type: 'Workshop', lang: 'All', query: '' }
+      },
+      {
+        id: 'ref-3',
+        category: 'Multilingual Sessions',
+        title: 'English, Cantonese & Putonghua Sessions at PolyU',
+        summary: 'Filter sessions across languages to find presentations and teaching demonstrations delivered in English, Cantonese, or Putonghua.',
+        actionLabel: 'View Cantonese Sessions',
+        targetFilter: { day: 'All', type: 'All', lang: 'Cantonese', query: '' }
+      },
+      {
+        id: 'ref-4',
+        category: 'Campus & Usage Guide',
+        title: 'PolyU Campus Venues & Non-Commercial Reference Terms',
+        summary: 'Hosted at The Hong Kong Polytechnic University (Hung Hom, Hong Kong). Reference materials and plain-English summaries are provided for personal educational and non-commercial research use.',
+        actionLabel: 'View All Programme',
+        targetFilter: { day: 'All', type: 'All', lang: 'All', query: '' }
+      }
+    ];
+
+    // =========================================================================
+    // 2. STATE MANAGEMENT WITH LOCALSTORAGE PERSISTENCE
+    // =========================================================================
+    const STORAGE_KEYS = {
+      USER: 'aiinlt2026_attendee_user_v1',
+      SAVED: 'aiinlt2026_saved_ids_v1',
+      ATTENDED: 'aiinlt2026_attended_ids_v1',
+      CHECKIN_LOGS: 'aiinlt2026_checkin_logs_v1'
+    };
+
+    const state = {
+      activeTab: 'home', // 'home' | 'programme' | 'timetable' | 'resources'
+      user: loadJson(STORAGE_KEYS.USER, null),
+      savedIds: loadJson(STORAGE_KEYS.SAVED, ['s-21-01', 's-21-02', 's-23-01']),
+      attendedIds: loadJson(STORAGE_KEYS.ATTENDED, ['s-21-01']),
+      checkinLogs: loadJson(STORAGE_KEYS.CHECKIN_LOGS, {}),
+      expandedIds: new Set(['s-21-02']),
+      filters: {
+        query: '',
+        day: 'All',       // 'All' | '2026-06-21' | '2026-06-22' | '2026-06-23' | '2026-06-24'
+        type: 'All',      // 'All' | 'Keynote' | 'Panel' | 'Parallel' | 'Workshop'
+        language: 'All' // 'All' | 'English' | 'Cantonese' | 'Putonghua'
+      },
+      timetableDayFilter: 'All',
+      timetableStatusFilter: 'all', // 'all' | 'saved' | 'attended'
+      cameraActive: false,
+      cameraStream: null,
+      scanRafId: null
+    };
+
+    function loadJson(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (err) {
+        console.warn('Failed reading localStorage for', key, err);
+        return fallback;
+      }
+    }
+
+    function saveJson(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+      } catch (err) {
+        console.warn('Failed writing localStorage for', key, err);
+      }
+    }
+
+    let toastTimeout = null;
+    function showToast(message) {
+      const banner = document.getElementById('toastBanner');
+      const msgEl = document.getElementById('toastMessage');
+      if (!banner || !msgEl) return;
+      msgEl.textContent = message;
+      banner.classList.remove('opacity-0');
+      banner.classList.add('opacity-100');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        banner.classList.remove('opacity-100');
+        banner.classList.add('opacity-0');
+      }, 2400);
+    }
+
+    // =========================================================================
+    // 3. DEMO LOGIN & USER ACTIONS
+    // =========================================================================
+    function openAuthModal() {
+      renderAuthModalState();
+      document.getElementById('authModal').classList.remove('hidden');
+    }
+
+    function closeAuthModal() {
+      document.getElementById('authModal').classList.add('hidden');
+    }
+
+    function setDemoUser(profile) {
+      state.user = {
+        name: profile.name.trim(),
+        email: profile.email.trim(),
+        role: (profile.role || 'Summit & Workshop Attendee').trim(),
+        signedInAt: new Date().toISOString()
+      };
+      saveJson(STORAGE_KEYS.USER, state.user);
+      closeAuthModal();
+      updateHeaderAuthUI();
+      renderCurrentView();
+      showToast(`Signed in as ${state.user.name}`);
+    }
+
+    function signOutDemoUser() {
+      const prevName = state.user ? state.user.name : 'Attendee';
+      state.user = null;
+      localStorage.removeItem(STORAGE_KEYS.USER);
+      renderAuthModalState();
+      updateHeaderAuthUI();
+      renderCurrentView();
+      showToast(`Signed out (${prevName})`);
+    }
+
+    function renderAuthModalState() {
+      const activePanel = document.getElementById('activeUserPanel');
+      const presetList = document.getElementById('presetProfilesList');
+      const nameInput = document.getElementById('demoNameInput');
+      const emailInput = document.getElementById('demoEmailInput');
+      const roleInput = document.getElementById('demoRoleInput');
+
+      if (state.user) {
+        activePanel.classList.remove('hidden');
+        document.getElementById('activeUserName').textContent = state.user.name;
+        document.getElementById('activeUserMeta').textContent = `${state.user.email} · ${state.user.role}`;
+        nameInput.value = state.user.name;
+        emailInput.value = state.user.email;
+        roleInput.value = state.user.role;
+      } else {
+        activePanel.classList.add('hidden');
+        nameInput.value = '';
+        emailInput.value = '';
+        roleInput.value = '';
+      }
+
+      presetList.innerHTML = PRESET_PROFILES.map(p => {
+        const isCurrent = state.user && state.user.email.toLowerCase() === p.email.toLowerCase();
+        return `
+          <button type="button" data-preset-id="${p.id}"
+            class="preset-profile-btn flex items-center justify-between p-3 rounded-2xl border text-left transition ${
+              isCurrent
+                ? 'border-polyu-crimson bg-polyu-crimsonLight/60'
+                : 'border-slate-200 hover:border-slate-300 hover:bg-slate-50'
+            }">
+            <div class="min-w-0 pr-2">
+              <p class="text-sm font-semibold text-slate-900 truncate">${escapeHtml(p.name)}</p>
+              <p class="text-xs text-slate-500 truncate">${escapeHtml(p.role)}</p>
+            </div>
+            <span class="text-[11px] font-semibold px-2.5 py-1 rounded-lg shrink-0 ${
+              isCurrent ? 'bg-polyu-crimson text-white' : 'bg-slate-100 text-slate-700'
+            }">
+              ${isCurrent ? 'Active' : 'Use Demo'}
+            </span>
+          </button>
+        `;
+      }).join('');
+
+      presetList.querySelectorAll('.preset-profile-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const found = PRESET_PROFILES.find(item => item.id === btn.dataset.presetId);
+          if (found) setDemoUser(found);
+        });
+      });
+    }
+
+    function updateHeaderAuthUI() {
+      const btn = document.getElementById('loginTriggerBtn');
+      const badge = document.getElementById('timetableBadgeCount');
+      const totalMyItems = new Set([...state.savedIds, ...state.attendedIds]).size;
+
+      if (badge) {
+        if (totalMyItems > 0) {
+          badge.textContent = String(totalMyItems);
+          badge.classList.remove('hidden');
+        } else {
+          badge.classList.add('hidden');
+        }
+      }
+
+      if (!btn) return;
+      if (state.user) {
+        const initials = getInitials(state.user.name);
+        btn.className = 'inline-flex items-center gap-2 px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-polyu-crimsonLight text-polyu-crimson border border-polyu-crimson/25 hover:bg-polyu-crimson hover:text-white transition focus:outline-none focus:ring-2 focus:ring-polyu-crimson/40';
+        btn.innerHTML = `
+          <span class="w-6 h-6 rounded-lg bg-polyu-crimson text-white flex items-center justify-center text-[11px] font-bold shrink-0">${escapeHtml(initials)}</span>
+          <span class="max-w-[96px] sm:max-w-[140px] truncate">${escapeHtml(state.user.name)}</span>
+        `;
+      } else {
+        btn.className = 'inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-slate-900 text-white hover:bg-slate-800 transition focus:outline-none focus:ring-2 focus:ring-slate-400';
+        btn.innerHTML = `
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+          </svg>
+          <span>Attendee Sign In</span>
+        `;
+      }
+    }
+
+    // =========================================================================
+    // 3B. QR CODE SCANNER & ATTENDANCE CHECK-IN WORKFLOW
+    // =========================================================================
+    function openQrCheckInModal(preselectedCode = '') {
+      const modal = document.getElementById('qrCheckInModal');
+      const input = document.getElementById('manualQrInput');
+      document.getElementById('qrCheckInConfirmation')?.classList.add('hidden');
+      if (input && preselectedCode) {
+        input.value = preselectedCode;
+      }
+      renderSimulatedQrList();
+      modal?.classList.remove('hidden');
+    }
+
+    function closeQrCheckInModal() {
+      stopLiveCameraScanner();
+      document.getElementById('qrCheckInModal')?.classList.add('hidden');
+    }
+
+    function renderSimulatedQrList() {
+      const container = document.getElementById('simulatedQrList');
+      if (!container) return;
+      const qrSessions = SESSIONS.filter(s => Boolean(s.qrCode));
+
+      container.innerHTML = qrSessions.map(s => {
+        const isAttended = state.attendedIds.includes(s.id);
+        const logTime = state.checkinLogs[s.id];
+        return `
+          <button type="button" data-sim-qr="${escapeHtml(s.qrCode)}"
+            class="sim-qr-btn flex items-center justify-between gap-3 p-3 rounded-2xl border text-left transition ${
+              isAttended
+                ? 'border-emerald-300 bg-emerald-50/70'
+                : 'border-slate-200 hover:border-polyu-crimson/50 hover:bg-slate-50'
+            }">
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5">
+                <span class="px-2 py-0.5 rounded-md bg-slate-900 text-white text-[10px] font-bold tracking-wide">${escapeHtml(s.qrCode)}</span>
+                <span class="text-[11px] font-medium text-slate-500">${escapeHtml(s.dayLabel)} · ${escapeHtml(s.time)}</span>
+              </div>
+              <p class="text-xs font-bold text-slate-900 truncate mt-1">${escapeHtml(s.title)}</p>
+              <p class="text-[11px] text-slate-500 truncate">${escapeHtml(s.venue)}</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-xl text-[11px] font-bold shrink-0 ${
+              isAttended
+                ? 'bg-emerald-600 text-white'
+                : 'bg-polyu-crimsonLight text-polyu-crimson'
+            }">
+              ${isAttended ? (logTime ? `Present (${escapeHtml(logTime)})` : 'Present') : 'Simulate Scan'}
+            </span>
+          </button>
+        `;
+      }).join('');
+
+      container.querySelectorAll('.sim-qr-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          processScannedQrPayload(btn.dataset.simQr || '');
+        });
+      });
+    }
+
+    function processScannedQrPayload(rawPayload) {
+      const cleaned = String(rawPayload || '').trim().toUpperCase();
+      if (!cleaned) {
+        showToast('Please enter or select a session QR code');
+        return;
+      }
+
+      const matched = SESSIONS.find(s =>
+        (s.qrCode && s.qrCode.toUpperCase() === cleaned) ||
+        s.id.toUpperCase() === cleaned ||
+        cleaned.includes(s.qrCode ? s.qrCode.toUpperCase() : '___')
+      );
+
+      if (!matched) {
+        showToast(`Unrecognized QR code: ${cleaned}`);
+        return;
+      }
+
+      const now = new Date();
+      const timeLabel = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+      if (!state.attendedIds.includes(matched.id)) {
+        state.attendedIds.push(matched.id);
+        saveJson(STORAGE_KEYS.ATTENDED, state.attendedIds);
+      }
+      if (!state.savedIds.includes(matched.id)) {
+        state.savedIds.push(matched.id);
+        saveJson(STORAGE_KEYS.SAVED, state.savedIds);
+      }
+
+      state.checkinLogs[matched.id] = timeLabel;
+      saveJson(STORAGE_KEYS.CHECKIN_LOGS, state.checkinLogs);
+
+      updateHeaderAuthUI();
+      renderSimulatedQrList();
+      renderCurrentView();
+
+      const confBox = document.getElementById('qrCheckInConfirmation');
+      if (confBox) {
+        document.getElementById('qrConfTime').textContent = `Checked in at ${timeLabel}`;
+        document.getElementById('qrConfTitle').textContent = matched.title;
+        document.getElementById('qrConfMeta').textContent =
+          `${matched.qrCode} · ${matched.dayLabel} (${matched.time}) · ${matched.venue}${state.user ? ` · Attendee: ${state.user.name}` : ''}`;
+        confBox.classList.remove('hidden');
+      }
+
+      showToast(`Checked in to ${matched.qrCode}: Marked Attended`);
+    }
+
+    async function toggleLiveCameraScanner() {
+      if (state.cameraActive) {
+        stopLiveCameraScanner();
+        return;
+      }
+
+      const statusEl = document.getElementById('qrCameraStatusText');
+      const videoEl = document.getElementById('qrCameraVideo');
+      const placeholderEl = document.getElementById('qrCameraPlaceholder');
+      const btnEl = document.getElementById('toggleCameraBtn');
+
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        if (statusEl) statusEl.textContent = 'Camera API unavailable in this browser—use the simulated QR codes below.';
+        return;
+      }
+
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: { ideal: 'environment' } },
+          audio: false
+        });
+        state.cameraStream = stream;
+        state.cameraActive = true;
+
+        if (videoEl) {
+          videoEl.srcObject = stream;
+          videoEl.classList.remove('hidden');
+          await videoEl.play();
+        }
+        if (placeholderEl) placeholderEl.classList.add('hidden');
+        if (btnEl) btnEl.textContent = 'Stop Camera';
+        if (statusEl) statusEl.textContent = 'Scanning live camera feed for QR codes…';
+
+        const hasBarcodeDetector = typeof window.BarcodeDetector === 'function';
+        const detector = hasBarcodeDetector ? new window.BarcodeDetector({ formats: ['qr_code'] }) : null;
+
+        if (detector && videoEl) {
+          const scanLoop = async () => {
+            if (!state.cameraActive || !videoEl || videoEl.readyState < 2) {
+              if (state.cameraActive) state.scanRafId = requestAnimationFrame(scanLoop);
+              return;
+            }
+            try {
+              const barcodes = await detector.detect(videoEl);
+              if (barcodes && barcodes.length > 0 && barcodes[0].rawValue) {
+                stopLiveCameraScanner();
+                processScannedQrPayload(barcodes[0].rawValue);
+                return;
+              }
+            } catch (_) {
+              // Ignore transient frame detection errors
+            }
+            if (state.cameraActive) {
+              state.scanRafId = requestAnimationFrame(scanLoop);
+            }
+          };
+          state.scanRafId = requestAnimationFrame(scanLoop);
+        } else {
+          showToast('Camera active; tap a simulated QR code below if auto-decode is unsupported');
+        }
+      } catch (err) {
+        console.warn('Camera access failed or declined:', err);
+        stopLiveCameraScanner();
+        if (statusEl) {
+          statusEl.textContent = 'Camera permission not granted—use simulated QR codes or enter a code below.';
+        }
+        showToast('Camera unavailable; use simulated QR codes below');
+      }
+    }
+
+    function stopLiveCameraScanner() {
+      state.cameraActive = false;
+      if (state.scanRafId) {
+        cancelAnimationFrame(state.scanRafId);
+        state.scanRafId = null;
+      }
+      if (state.cameraStream) {
+        state.cameraStream.getTracks().forEach(track => track.stop());
+        state.cameraStream = null;
+      }
+      const videoEl = document.getElementById('qrCameraVideo');
+      const placeholderEl = document.getElementById('qrCameraPlaceholder');
+      const btnEl = document.getElementById('toggleCameraBtn');
+      if (videoEl) {
+        videoEl.pause();
+        videoEl.srcObject = null;
+        videoEl.classList.add('hidden');
+      }
+      if (placeholderEl) placeholderEl.classList.remove('hidden');
+      if (btnEl) btnEl.textContent = 'Start Live Camera';
+    }
+
+    // =========================================================================
+    // 4. BOOKMARK ("SAVED") & ATTENDED CHECK-IN LOGIC + CONFLICT DETECTION
+    // =========================================================================
+    function toggleSaveSession(sessionId) {
+      const idx = state.savedIds.indexOf(sessionId);
+      const session = SESSIONS.find(s => s.id === sessionId);
+      if (idx >= 0) {
+        state.savedIds.splice(idx, 1);
+        saveJson(STORAGE_KEYS.SAVED, state.savedIds);
+        showToast(`Removed from Saved: ${session ? session.title.slice(0, 32) + '…' : 'Session'}`);
+      } else {
+        state.savedIds.push(sessionId);
+        saveJson(STORAGE_KEYS.SAVED, state.savedIds);
+        const conflicts = findTimeConflicts(sessionId);
+        if (conflicts.length > 0) {
+          showToast(`Saved (Note: overlaps with "${conflicts[0].title.slice(0, 26)}…")`);
+        } else {
+          showToast(`Saved to My Timetable`);
+        }
+      }
+      updateHeaderAuthUI();
+      renderCurrentView();
+    }
+
+    function toggleAttendedSession(sessionId) {
+      const idx = state.attendedIds.indexOf(sessionId);
+      const session = SESSIONS.find(s => s.id === sessionId);
+      if (idx >= 0) {
+        state.attendedIds.splice(idx, 1);
+        saveJson(STORAGE_KEYS.ATTENDED, state.attendedIds);
+        showToast(`Unmarked Attended status`);
+      } else {
+        state.attendedIds.push(sessionId);
+        // Automatically bookmark attended talks into My Timetable so user sees them in their schedule
+        if (!state.savedIds.includes(sessionId)) {
+          state.savedIds.push(sessionId);
+          saveJson(STORAGE_KEYS.SAVED, state.savedIds);
+        }
+        saveJson(STORAGE_KEYS.ATTENDED, state.attendedIds);
+        showToast(`Marked Attended: ${session ? session.title.slice(0, 28) + '…' : 'Talk'}`);
+      }
+      updateHeaderAuthUI();
+      renderCurrentView();
+    }
+
+    function toggleExpandSession(sessionId) {
+      if (state.expandedIds.has(sessionId)) {
+        state.expandedIds.delete(sessionId);
+      } else {
+        state.expandedIds.add(sessionId);
+      }
+      renderCurrentView();
+    }
+
+    function findTimeConflicts(targetSessionId) {
+      const target = SESSIONS.find(s => s.id === targetSessionId);
+      if (!target) return [];
+      const myIds = new Set([...state.savedIds, ...state.attendedIds]);
+      return SESSIONS.filter(other => {
+        if (other.id === target.id) return false;
+        if (!myIds.has(other.id)) return false;
+        if (other.day !== target.day) return false;
+        return target.startMinutes < other.endMinutes && other.startMinutes < target.endMinutes;
+      });
+    }
+
+    // =========================================================================
+    // 5. FILTERING & SEARCH ENGINE (IN-LINE ABSTRACTS & REFERENCE INFO)
+    // =========================================================================
+    function getFilteredSessions() {
+      const q = state.filters.query.trim().toLowerCase();
+      return SESSIONS.filter(s => {
+        if (state.filters.day !== 'All' && s.day !== state.filters.day) return false;
+        if (state.filters.type !== 'All' && s.type !== state.filters.type) return false;
+        if (state.filters.language !== 'All' && s.language !== state.filters.language) return false;
+
+        if (!q) return true;
+        const haystack = [
+          s.title,
+          s.abstract,
+          s.plainSummary,
+          s.venue,
+          s.time,
+          s.dayLabel,
+          s.phase,
+          s.type,
+          s.language,
+          s.affiliation,
+          ...(s.speakers || []),
+          ...(s.tags || [])
+        ]
+          .join(' ')
+          .toLowerCase();
+        return haystack.includes(q);
+      });
+    }
+
+    // =========================================================================
+    // 6. VIEW RENDERERS (HOME, PROGRAMME, MY TIMETABLE, RESOURCES)
+    // =========================================================================
+    function renderCurrentView() {
+      updateNavButtons();
+      const main = document.getElementById('mainContent');
+      if (!main) return;
+
+      if (state.activeTab === 'home') {
+        main.innerHTML = renderHomeView();
+        bindHomeEvents();
+      } else if (state.activeTab === 'programme') {
+        main.innerHTML = renderProgrammeView();
+        bindProgrammeEvents();
+      } else if (state.activeTab === 'timetable') {
+        main.innerHTML = renderTimetableView();
+        bindTimetableEvents();
+      } else if (state.activeTab === 'resources') {
+        main.innerHTML = renderResourcesView();
+        bindResourcesEvents();
+      }
+    }
+
+    function updateNavButtons() {
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const isActive = btn.dataset.nav === state.activeTab;
+        btn.className = `nav-btn relative flex flex-col items-center justify-center py-1.5 px-2 rounded-xl text-xs font-semibold transition ${
+          isActive
+            ? 'text-polyu-crimson bg-polyu-crimsonLight'
+            : 'text-slate-500 hover:text-slate-900 hover:bg-slate-50'
+        }`;
+      });
+    }
+
+    // --- HOME VIEW ---
+    function renderHomeView() {
+      const savedCount = state.savedIds.length;
+      const attendedCount = state.attendedIds.length;
+
+      return `
+        <div class="space-y-5">
+          <!-- Hero Banner -->
+          <section class="rounded-3xl bg-gradient-to-br from-polyu-crimson via-polyu-crimsonDark to-slate-900 text-white p-5 sm:p-7 shadow-md">
+            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 text-[11px] font-semibold tracking-wide mb-3">
+              <span>21–24 June 2026</span>
+              <span>·</span>
+              <span>The Hong Kong Polytechnic University</span>
+            </div>
+            <h1 class="text-xl sm:text-2xl font-extrabold leading-snug tracking-tight">
+              International Summit on the Use of AI in Learning and Teaching Languages and Other Subjects
+            </h1>
+            <p class="text-xs sm:text-sm text-white/85 mt-2.5 leading-relaxed">
+              Theme: <strong>“AI in Language Education: From Ideas to Implementation to Impact”</strong>. Explore searchable abstracts, plain-English takeaways, and build your personal timetable—no server or PDF downloading required.
+            </p>
+
+            <div class="grid grid-cols-2 sm:flex sm:flex-wrap gap-2.5 mt-5">
+              <button id="homeExploreProgBtn" type="button"
+                class="px-4 py-2.5 rounded-xl bg-white text-polyu-crimson font-bold text-xs sm:text-sm shadow-sm hover:bg-slate-100 transition text-center">
+                Explore Programme &amp; Abstracts
+              </button>
+              <button id="homeMyTimetableBtn" type="button"
+                class="px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white font-semibold text-xs sm:text-sm backdrop-blur transition text-center">
+                My Timetable (${savedCount})
+              </button>
+            </div>
+          </section>
+
+          <!-- Demo User & Quick Progress Strip -->
+          <section class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div class="bg-white p-4 rounded-2xl border border-slate-200/90 flex items-center justify-between sm:col-span-2">
+              <div class="min-w-0 pr-2">
+                <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Attendee Account</p>
+                ${
+                  state.user
+                    ? `<p class="text-sm font-bold text-slate-900 truncate mt-0.5">${escapeHtml(state.user.name)}</p>
+                       <p class="text-xs text-slate-500 truncate">${escapeHtml(state.user.role)}</p>`
+                    : `<p class="text-sm font-bold text-slate-900 mt-0.5">Not Signed In</p>
+                       <p class="text-xs text-slate-500">Sign in to personalize your attendee profile &amp; schedule</p>`
+                }
+              </div>
+              <button id="homeAuthBtn" type="button"
+                class="px-3.5 py-2 rounded-xl text-xs font-semibold shrink-0 transition ${
+                  state.user
+                    ? 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                    : 'bg-polyu-crimson text-white hover:bg-polyu-crimsonDark'
+                }">
+                ${state.user ? 'Switch / Manage' : 'Attendee Sign In'}
+              </button>
+            </div>
+
+            <div class="bg-white p-4 rounded-2xl border border-slate-200/90 flex items-center justify-between">
+              <div>
+                <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Talks Attended</p>
+                <p class="text-xl font-extrabold text-emerald-700 mt-0.5">${attendedCount} <span class="text-xs font-medium text-slate-400">/ ${SESSIONS.length}</span></p>
+              </div>
+              <span class="px-2.5 py-1 rounded-xl bg-emerald-50 text-emerald-700 text-xs font-semibold">Checked In</span>
+            </div>
+          </section>
+
+          <!-- Two-Part Structure: Summit (21-22 Jun) & Workshops (23-24 Jun) -->
+          <section class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <button data-jump-day="2026-06-21" type="button"
+              class="jump-day-card text-left bg-white p-5 rounded-2xl border border-slate-200/90 hover:border-polyu-crimson/50 hover:shadow-sm transition group">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-polyu-crimsonLight text-polyu-crimson">21–22 June 2026</span>
+                <span class="text-xs font-semibold text-slate-400 group-hover:text-polyu-crimson transition">View Summit →</span>
+              </div>
+              <h2 class="text-base font-bold text-slate-900">Main Summit &amp; Keynotes</h2>
+              <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+                Keynotes, invited panel moderated by Prof. Jenifer Ho &amp; Dr. Rickey Lu at Jockey Club Auditorium, and parallel sessions in English, Cantonese &amp; Putonghua.
+              </p>
+            </button>
+
+            <button data-jump-day="2026-06-23" type="button"
+              class="jump-day-card text-left bg-white p-5 rounded-2xl border border-slate-200/90 hover:border-polyu-crimson/50 hover:shadow-sm transition group">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-amber-50 text-amber-800">23–24 June 2026</span>
+                <span class="text-xs font-semibold text-slate-400 group-hover:text-polyu-crimson transition">View Workshops →</span>
+              </div>
+              <h2 class="text-base font-bold text-slate-900">Hands-On Workshop Series</h2>
+              <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+                Practical workshops including <em>The Complete AI Toolkit for Language Teachers</em>, <em>The AI Escape Room</em>, <em>Visible AI</em>, and <em>Motisse</em>.
+              </p>
+            </button>
+          </section>
+
+          <!-- Featured Highlight: Panel Discussion -->
+          <section class="bg-white p-5 rounded-2xl border border-slate-200/90">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-polyu-crimson">Featured Invited Panel · 21 Jun · 11:15am–12:30pm</span>
+              <span class="text-xs text-slate-500">Jockey Club Auditorium, PolyU</span>
+            </div>
+            <h3 class="text-base font-bold text-slate-900">AI Across Educational Landscapes: Insights, Challenges, and Knowledge Exchange</h3>
+            <p class="text-xs text-slate-600 mt-1">Moderated by <strong>Prof. Jenifer Ho</strong> &amp; <strong>Dr. Rickey Lu</strong> (Dept. of English and Communication, PolyU).</p>
+            <div class="mt-3 flex flex-wrap gap-2">
+              <button id="homeOpenPanelAbstractBtn" type="button"
+                class="px-3.5 py-2 rounded-xl bg-slate-900 text-white text-xs font-semibold hover:bg-slate-800 transition">
+                Read Abstract &amp; Summary In-Line
+              </button>
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function bindHomeEvents() {
+      document.getElementById('homeExploreProgBtn')?.addEventListener('click', () => {
+        state.activeTab = 'programme';
+        renderCurrentView();
+      });
+      document.getElementById('homeMyTimetableBtn')?.addEventListener('click', () => {
+        state.activeTab = 'timetable';
+        renderCurrentView();
+      });
+      document.getElementById('homeAuthBtn')?.addEventListener('click', openAuthModal);
+      document.querySelectorAll('.jump-day-card').forEach(card => {
+        card.addEventListener('click', () => {
+          state.filters.day = card.dataset.jumpDay;
+          state.filters.type = 'All';
+          state.filters.language = 'All';
+          state.activeTab = 'programme';
+          renderCurrentView();
+        });
+      });
+      document.getElementById('homeOpenPanelAbstractBtn')?.addEventListener('click', () => {
+        state.activeTab = 'programme';
+        state.filters.day = '2026-06-21';
+        state.filters.query = '';
+        state.expandedIds.add('s-21-02');
+        renderCurrentView();
+      });
+    }
+
+    // --- PROGRAMME VIEW (SEARCHABLE + EXPANDABLE ABSTRACTS) ---
+    function renderProgrammeView() {
+      const filtered = getFilteredSessions();
+      const dayOptions = [
+        { value: 'All', label: 'All Days' },
+        { value: '2026-06-21', label: 'Jun 21 (Summit)' },
+        { value: '2026-06-22', label: 'Jun 22 (Summit)' },
+        { value: '2026-06-23', label: 'Jun 23 (Workshops)' },
+        { value: '2026-06-24', label: 'Jun 24 (Workshops)' }
+      ];
+      const typeOptions = ['All', 'Keynote', 'Panel', 'Parallel', 'Workshop'];
+      const langOptions = ['All', 'English', 'Cantonese', 'Putonghua'];
+
+      const hasActiveFilter =
+        state.filters.query.trim() !== '' ||
+        state.filters.day !== 'All' ||
+        state.filters.type !== 'All' ||
+        state.filters.language !== 'All';
+
+      return `
+        <div class="space-y-4">
+          <!-- Title & Search -->
+          <div class="bg-white p-4 rounded-2xl border border-slate-200/90 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <h1 class="text-lg font-extrabold text-slate-900">Programme &amp; In-Line Abstracts</h1>
+                <p class="text-xs text-slate-500">Tap any session card to expand full abstract, plain-English summary &amp; materials</p>
+              </div>
+              ${
+                hasActiveFilter
+                  ? `<button id="clearFiltersBtn" type="button" class="text-xs font-semibold text-polyu-crimson hover:underline shrink-0">Reset</button>`
+                  : ''
+              }
+            </div>
+
+            <!-- Real-Time Search Input -->
+            <div class="relative">
+              <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" />
+              </svg>
+              <input id="programmeSearchInput" type="search" value="${escapeHtml(state.filters.query)}"
+                placeholder="Search topic, speaker, abstract, escape room, writing..."
+                class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 text-sm bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-polyu-crimson/40 focus:border-polyu-crimson" />
+            </div>
+
+            <!-- Day Chips -->
+            <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+              ${dayOptions.map(d => {
+                const active = state.filters.day === d.value;
+                return `<button type="button" data-filter-day="${d.value}"
+                  class="filter-day-btn px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition ${
+                    active ? 'bg-polyu-crimson text-white shadow-xs' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                  }">${d.label}</button>`;
+              }).join('')}
+            </div>
+
+            <!-- Type + Language Row -->
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-slate-100">
+              <div class="flex gap-1.5 overflow-x-auto no-scrollbar">
+                ${typeOptions.map(t => {
+                  const active = state.filters.type === t;
+                  return `<button type="button" data-filter-type="${t}"
+                    class="filter-type-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold whitespace-nowrap transition ${
+                      active ? 'bg-slate-900 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                    }">${t === 'All' ? 'All Types' : t}</button>`;
+                }).join('')}
+              </div>
+
+              <div class="flex items-center gap-1.5">
+                <label for="langSelectFilter" class="text-[11px] font-medium text-slate-500">Lang:</label>
+                <select id="langSelectFilter" class="px-2.5 py-1 rounded-lg border border-slate-200 bg-white text-xs font-semibold text-slate-700 focus:outline-none focus:border-polyu-crimson">
+                  ${langOptions.map(l => `<option value="${l}" ${state.filters.language === l ? 'selected' : ''}>${l === 'All' ? 'All Languages' : l}</option>`).join('')}
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Result Count -->
+          <div class="flex items-center justify-between px-1 text-xs text-slate-500">
+            <span>Showing <strong class="text-slate-800">${filtered.length}</strong> of ${SESSIONS.length} sessions</span>
+            <button id="expandAllToggleBtn" type="button" class="font-semibold text-polyu-crimson hover:underline">
+              ${filtered.length > 0 && filtered.every(s => state.expandedIds.has(s.id)) ? 'Collapse All' : 'Expand All'}
+            </button>
+          </div>
+
+          <!-- Session Cards List -->
+          ${
+            filtered.length === 0
+              ? `<div class="bg-white p-8 rounded-2xl border border-slate-200 text-center space-y-2">
+                   <p class="text-sm font-bold text-slate-800">No matching sessions found</p>
+                   <p class="text-xs text-slate-500">Try clearing your search keyword or switching Day / Type / Language filters.</p>
+                   <button id="emptyResetBtn" type="button" class="mt-2 px-4 py-2 rounded-xl bg-polyu-crimson text-white text-xs font-semibold">Reset Filters</button>
+                 </div>`
+              : `<div class="space-y-3">
+                   ${filtered.map(session => renderSessionCard(session, { showConflictWarning: true })).join('')}
+                 </div>`
+          }
+        </div>
+      `;
+    }
+
+    function renderSessionCard(session, options = {}) {
+      const isExpanded = state.expandedIds.has(session.id);
+      const isSaved = state.savedIds.includes(session.id);
+      const isAttended = state.attendedIds.includes(session.id);
+      const conflicts = options.showConflictWarning ? findTimeConflicts(session.id) : [];
+
+      const typeBadgeClass =
+        session.type === 'Keynote'
+          ? 'bg-polyu-crimsonLight text-polyu-crimson'
+          : session.type === 'Panel'
+          ? 'bg-purple-50 text-purple-700'
+          : session.type === 'Workshop'
+          ? 'bg-amber-50 text-amber-800'
+          : 'bg-sky-50 text-sky-700';
+
+      return `
+        <article class="accordion-item ${isExpanded ? 'open' : ''} bg-white rounded-2xl border ${
+          isAttended ? 'border-emerald-300' : isSaved ? 'border-polyu-crimson/40' : 'border-slate-200/90'
+        } shadow-2xs overflow-hidden transition">
+          <!-- Card Header / Expand Trigger -->
+          <div class="p-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="px-2.5 py-0.5 rounded-lg text-[11px] font-bold ${typeBadgeClass}">${escapeHtml(session.type)}</span>
+                <span class="px-2 py-0.5 rounded-lg text-[11px] font-semibold bg-slate-100 text-slate-700">${escapeHtml(session.dayLabel)}</span>
+                <span class="text-[11px] font-medium text-slate-500">${escapeHtml(session.time)}</span>
+              </div>
+              <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-slate-50 border border-slate-200 text-slate-600">${escapeHtml(session.language)}</span>
+            </div>
+
+            <button type="button" data-toggle-expand="${session.id}" class="expand-session-btn w-full text-left group focus:outline-none">
+              <h2 class="text-sm sm:text-base font-bold text-slate-900 group-hover:text-polyu-crimson transition leading-snug">
+                ${escapeHtml(session.title)}
+              </h2>
+              <p class="text-xs text-slate-600 mt-1">
+                <span class="font-medium text-slate-800">${escapeHtml(session.speakers.join(', '))}</span>
+                <span class="text-slate-400"> · </span>
+                <span>${escapeHtml(session.venue)}</span>
+              </p>
+            </button>
+
+            ${
+              conflicts.length > 0
+                ? `<div class="mt-2.5 px-3 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-[11px] font-medium text-amber-900 flex items-center gap-1.5">
+                     <span>⚠️</span>
+                     <span>Time overlap with saved/attended session: <strong>${escapeHtml(conflicts[0].title)}</strong> (${escapeHtml(conflicts[0].time)})</span>
+                   </div>`
+                : ''
+            }
+
+            <!-- Action Bar: Expand Abstract + Save to Timetable + Mark Attended -->
+            <div class="flex flex-wrap items-center justify-between gap-2 mt-3.5 pt-3 border-t border-slate-100">
+              <button type="button" data-toggle-expand="${session.id}"
+                class="expand-session-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-800 transition">
+                <span>${isExpanded ? 'Hide Abstract' : 'Abstract & Info'}</span>
+                <svg class="w-3.5 h-3.5 transition-transform duration-200 ${isExpanded ? 'rotate-180' : ''}" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+              </button>
+
+              <div class="flex items-center gap-2">
+                <button type="button" data-save-id="${session.id}"
+                  class="save-session-btn inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-semibold border transition ${
+                    isSaved
+                      ? 'bg-polyu-crimson text-white border-polyu-crimson'
+                      : 'bg-white text-slate-700 border-slate-300 hover:border-polyu-crimson hover:text-polyu-crimson'
+                  }">
+                  <svg class="w-3.5 h-3.5" fill="${isSaved ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
+                  </svg>
+                  <span>${isSaved ? 'Saved' : 'Save'}</span>
+                </button>
+
+                <button type="button" data-attend-id="${session.id}"
+                  class="attend-session-btn inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-semibold border transition ${
+                    isAttended
+                      ? 'bg-emerald-600 text-white border-emerald-600'
+                      : 'bg-white text-slate-700 border-slate-300 hover:border-emerald-600 hover:text-emerald-700'
+                  }">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span>${isAttended ? 'Attended' : 'Mark Attended'}</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Expandable In-Line Abstract, Plain-English Summary & Reference Info -->
+          <div class="accordion-content bg-slate-50/90 border-t border-slate-100">
+            <div class="accordion-inner">
+              <div class="p-4 space-y-3 text-xs sm:text-sm">
+                <div>
+                  <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1">Session Abstract</p>
+                  <p class="text-slate-700 leading-relaxed">${escapeHtml(session.abstract)}</p>
+                </div>
+
+                <div class="p-3 rounded-xl bg-polyu-crimsonLight/75 border border-polyu-crimson/15">
+                  <p class="text-[11px] font-bold uppercase tracking-wider text-polyu-crimson mb-0.5">Plain-English Summary</p>
+                  <p class="text-xs text-slate-800 leading-relaxed">${escapeHtml(session.plainSummary)}</p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1">
+                  <div class="p-2.5 rounded-xl bg-white border border-slate-200/80">
+                    <p class="text-[10px] font-bold uppercase text-slate-400">Slides / Handouts</p>
+                    <p class="text-xs font-semibold text-slate-800 mt-0.5">${escapeHtml(session.materials.slides)}</p>
+                  </div>
+                  <div class="p-2.5 rounded-xl bg-white border border-slate-200/80">
+                    <p class="text-[10px] font-bold uppercase text-slate-400">Recording / Notes</p>
+                    <p class="text-xs font-semibold text-slate-800 mt-0.5">${escapeHtml(session.materials.video)}</p>
+                  </div>
+                  <div class="p-2.5 rounded-xl bg-white border border-slate-200/80">
+                    <p class="text-[10px] font-bold uppercase text-slate-400">Affiliation / Track</p>
+                    <p class="text-xs font-semibold text-slate-800 mt-0.5 truncate">${escapeHtml(session.affiliation)}</p>
+                  </div>
+                </div>
+
+                <div class="flex flex-wrap gap-1.5 pt-1">
+                  ${(session.tags || []).map(tag => `
+                    <span class="px-2 py-0.5 rounded-md bg-white border border-slate-200 text-[11px] font-medium text-slate-600">#${escapeHtml(tag)}</span>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function bindProgrammeEvents() {
+      const searchInput = document.getElementById('programmeSearchInput');
+      if (searchInput) {
+        searchInput.addEventListener('input', (e) => {
+          state.filters.query = e.target.value;
+          // Re-render list without losing cursor if possible by updating container
+          const cursorPos = e.target.selectionStart;
+          renderCurrentView();
+          const newInput = document.getElementById('programmeSearchInput');
+          if (newInput) {
+            newInput.focus();
+            try { newInput.setSelectionRange(cursorPos, cursorPos); } catch (_) {}
+          }
+        });
+      }
+
+      document.querySelectorAll('.filter-day-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.filters.day = btn.dataset.filterDay;
+          renderCurrentView();
+        });
+      });
+
+      document.querySelectorAll('.filter-type-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.filters.type = btn.dataset.filterType;
+          renderCurrentView();
+        });
+      });
+
+      document.getElementById('langSelectFilter')?.addEventListener('change', (e) => {
+        state.filters.language = e.target.value;
+        renderCurrentView();
+      });
+
+      const resetFilters = () => {
+        state.filters = { query: '', day: 'All', type: 'All', language: 'All' };
+        renderCurrentView();
+      };
+      document.getElementById('clearFiltersBtn')?.addEventListener('click', resetFilters);
+      document.getElementById('emptyResetBtn')?.addEventListener('click', resetFilters);
+
+      document.getElementById('expandAllToggleBtn')?.addEventListener('click', () => {
+        const filtered = getFilteredSessions();
+        const allOpen = filtered.length > 0 && filtered.every(s => state.expandedIds.has(s.id));
+        if (allOpen) {
+          filtered.forEach(s => state.expandedIds.delete(s.id));
+        } else {
+          filtered.forEach(s => state.expandedIds.add(s.id));
+        }
+        renderCurrentView();
+      });
+
+      bindSessionCardInteractions();
+    }
+
+    function bindSessionCardInteractions() {
+      document.querySelectorAll('.expand-session-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          toggleExpandSession(btn.dataset.toggleExpand);
+        });
+      });
+
+      document.querySelectorAll('.save-session-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          toggleSaveSession(btn.dataset.saveId);
+        });
+      });
+
+      document.querySelectorAll('.attend-session-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          toggleAttendedSession(btn.dataset.attendId);
+        });
+      });
+    }
+
+    // --- MY TIMETABLE VIEW ---
+    function renderTimetableView() {
+      const combinedIds = new Set([...state.savedIds, ...state.attendedIds]);
+      let mySessions = SESSIONS.filter(s => combinedIds.has(s.id));
+
+      if (state.timetableStatusFilter === 'saved') {
+        mySessions = mySessions.filter(s => state.savedIds.includes(s.id));
+      } else if (state.timetableStatusFilter === 'attended') {
+        mySessions = mySessions.filter(s => state.attendedIds.includes(s.id));
+      }
+
+      if (state.timetableDayFilter !== 'All') {
+        mySessions = mySessions.filter(s => s.day === state.timetableDayFilter);
+      }
+
+      // Sort chronologically by day and start time
+      mySessions.sort((a, b) => (a.day === b.day ? a.startMinutes - b.startMinutes : a.day.localeCompare(b.day)));
+
+      const days = [
+        { value: 'All', label: 'All Days' },
+        { value: '2026-06-21', label: 'Jun 21' },
+        { value: '2026-06-22', label: 'Jun 22' },
+        { value: '2026-06-23', label: 'Jun 23' },
+        { value: '2026-06-24', label: 'Jun 24' }
+      ];
+
+      return `
+        <div class="space-y-4">
+          <!-- Profile & Schedule Header -->
+          <section class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/90">
+            <div class="flex flex-wrap items-start justify-between gap-3">
+              <div>
+                <p class="text-[11px] font-bold uppercase tracking-wider text-polyu-crimson">Personal Conference Schedule</p>
+                <h1 class="text-lg font-extrabold text-slate-900 mt-0.5">
+                  ${state.user ? `${escapeHtml(state.user.name)}’s Timetable` : 'My Timetable'}
+                </h1>
+                <p class="text-xs text-slate-500 mt-0.5">
+                  ${state.savedIds.length} saved · ${state.attendedIds.length} marked attended
+                  ${!state.user ? '· <button id="inlineLoginLink" type="button" class="text-polyu-crimson font-semibold underline">Attendee Sign In</button>' : ''}
+                </p>
+              </div>
+
+              <div class="flex items-center gap-2">
+                <button id="copyTimetableBtn" type="button"
+                  class="px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition">
+                  Copy Summary
+                </button>
+                ${
+                  combinedIds.size > 0
+                    ? `<button id="clearTimetableBtn" type="button"
+                        class="px-3 py-2 rounded-xl border border-slate-300 hover:bg-slate-100 text-slate-700 text-xs font-semibold transition">
+                        Clear
+                      </button>`
+                    : ''
+                }
+              </div>
+            </div>
+
+            <!-- Status & Day Filters -->
+            <div class="flex flex-wrap items-center justify-between gap-2 mt-4 pt-3 border-t border-slate-100">
+              <div class="flex gap-1.5">
+                ${[
+                  { id: 'all', label: `All (${combinedIds.size})` },
+                  { id: 'saved', label: `Saved (${state.savedIds.length})` },
+                  { id: 'attended', label: `Attended (${state.attendedIds.length})` }
+                ].map(tab => `
+                  <button type="button" data-tt-status="${tab.id}"
+                    class="tt-status-btn px-3 py-1.5 rounded-xl text-xs font-semibold transition ${
+                      state.timetableStatusFilter === tab.id
+                        ? 'bg-polyu-crimson text-white'
+                        : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                    }">${tab.label}</button>
+                `).join('')}
+              </div>
+
+              <div class="flex gap-1 overflow-x-auto no-scrollbar">
+                ${days.map(d => `
+                  <button type="button" data-tt-day="${d.value}"
+                    class="tt-day-btn px-2.5 py-1 rounded-lg text-xs font-semibold whitespace-nowrap transition ${
+                      state.timetableDayFilter === d.value
+                        ? 'bg-slate-900 text-white'
+                        : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                    }">${d.label}</button>
+                `).join('')}
+              </div>
+            </div>
+          </section>
+
+          <!-- Timetable List -->
+          ${
+            mySessions.length === 0
+              ? `<div class="bg-white p-8 rounded-2xl border border-slate-200 text-center space-y-2.5">
+                   <p class="text-sm font-bold text-slate-800">No sessions in this timetable view</p>
+                   <p class="text-xs text-slate-500">Bookmark talks or mark sessions you attended from the Programme tab to build your personal schedule.</p>
+                   <button id="goToProgFromTtBtn" type="button" class="mt-2 px-4 py-2 rounded-xl bg-polyu-crimson text-white text-xs font-semibold hover:bg-polyu-crimsonDark transition">
+                     Browse Programme
+                   </button>
+                 </div>`
+              : `<div class="space-y-3">
+                   ${mySessions.map(s => renderSessionCard(s, { showConflictWarning: true })).join('')}
+                 </div>`
+          }
+        </div>
+      `;
+    }
+
+    function bindTimetableEvents() {
+      document.getElementById('inlineLoginLink')?.addEventListener('click', openAuthModal);
+      document.getElementById('goToProgFromTtBtn')?.addEventListener('click', () => {
+        state.activeTab = 'programme';
+        renderCurrentView();
+      });
+
+      document.querySelectorAll('.tt-status-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.timetableStatusFilter = btn.dataset.ttStatus;
+          renderCurrentView();
+        });
+      });
+
+      document.querySelectorAll('.tt-day-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.timetableDayFilter = btn.dataset.ttDay;
+          renderCurrentView();
+        });
+      });
+
+      document.getElementById('copyTimetableBtn')?.addEventListener('click', () => {
+        const combinedIds = new Set([...state.savedIds, ...state.attendedIds]);
+        const list = SESSIONS.filter(s => combinedIds.has(s.id))
+          .sort((a, b) => (a.day === b.day ? a.startMinutes - b.startMinutes : a.day.localeCompare(b.day)));
+
+        if (list.length === 0) {
+          showToast('Your timetable is empty');
+          return;
+        }
+
+        const ownerLine = state.user ? `${state.user.name} (${state.user.role})` : 'Demo Attendee';
+        const lines = [
+          `AIinLT 2026 Personal Timetable — ${ownerLine}`,
+          '----------------------------------------',
+          ...list.map(s => {
+            const status = [
+              state.savedIds.includes(s.id) ? 'Saved' : null,
+              state.attendedIds.includes(s.id) ? 'Attended' : null
+            ].filter(Boolean).join('/');
+            return `• [${s.dayLabel} ${s.time}] ${s.title} (${s.type}, ${s.venue}) [${status}]`;
+          })
+        ];
+        copyTextFallback(lines.join('\n'));
+      });
+
+      document.getElementById('clearTimetableBtn')?.addEventListener('click', () => {
+        state.savedIds = [];
+        state.attendedIds = [];
+        saveJson(STORAGE_KEYS.SAVED, []);
+        saveJson(STORAGE_KEYS.ATTENDED, []);
+        updateHeaderAuthUI();
+        renderCurrentView();
+        showToast('Cleared saved and attended sessions');
+      });
+
+      bindSessionCardInteractions();
+    }
+
+    // --- RESOURCES & REFERENCE INFO VIEW (REPLACING PDF DOWNLOADS) ---
+    function renderResourcesView() {
+      return `
+        <div class="space-y-4">
+          <section class="bg-white p-5 rounded-2xl border border-slate-200/90">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-polyu-crimson">In-Line Reference Hub</span>
+            <h1 class="text-lg font-extrabold text-slate-900 mt-0.5">Reference Materials &amp; Session Guides</h1>
+            <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+              Instead of downloading heavy PDFs on mobile, abstracts, plain-English summaries, speaker roles, and slide/recording availability are indexed right inside the app for instant search.
+            </p>
+          </section>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            ${REFERENCE_COLLECTIONS.map(item => `
+              <div class="bg-white p-4 rounded-2xl border border-slate-200/90 flex flex-col justify-between">
+                <div>
+                  <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">${escapeHtml(item.category)}</span>
+                  <h2 class="text-sm sm:text-base font-bold text-slate-900 mt-1">${escapeHtml(item.title)}</h2>
+                  <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">${escapeHtml(item.summary)}</p>
+                </div>
+                <button type="button" data-ref-id="${item.id}"
+                  class="ref-jump-btn mt-4 w-full py-2 px-3 rounded-xl bg-polyu-crimsonLight hover:bg-polyu-crimson text-polyu-crimson hover:text-white text-xs font-semibold transition text-center">
+                  ${escapeHtml(item.actionLabel)}
+                </button>
+              </div>
+            `).join('')}
+          </div>
+
+          <section class="bg-slate-100 p-4 rounded-2xl border border-slate-200/80 text-xs text-slate-600 space-y-1.5">
+            <p class="font-bold text-slate-800">GitHub Pages Static Prototype Note</p>
+            <p>All login profiles, bookmarks, and attended check-ins run purely in browser <code class="text-slate-800">localStorage</code> so you can host this single <code class="text-slate-800">index.html</code> file on GitHub Pages with zero backend setup.</p>
+          </section>
+          <section class="bg-slate-100 p-4 rounded-2xl border border-slate-200/80 text-xs text-slate-600 space-y-1.5">
+            <p class="font-bold text-slate-800">GitHub Pages Static Deployment Note</p>
+            <p>All attendee profiles, QR attendance check-ins, and saved sessions persist in browser <code class="text-slate-800">localStorage</code> so this single <code class="text-slate-800">index.html</code> file runs directly on GitHub Pages without a backend.</p>
+          </section>
+
+        </div>
+      `;
+    }
+
+    function bindResourcesEvents() {
+      document.querySelectorAll('.ref-jump-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const item = REFERENCE_COLLECTIONS.find(r => r.id === btn.dataset.refId);
+          if (!item) return;
+          state.filters.day = item.targetFilter.day;
+          state.filters.type = item.targetFilter.type;
+          state.filters.language = item.targetFilter.lang;
+          state.filters.query = item.targetFilter.query;
+          state.activeTab = 'programme';
+          renderCurrentView();
+        });
+      });
+    }
+
+    // =========================================================================
+    // 7. UTILITIES & APP INITIALIZATION
+    // =========================================================================
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function getInitials(name) {
+      const parts = String(name || 'DU').trim().split(/\s+/);
+      return parts.length >= 2
+        ? (parts[0][0] + parts[parts.length - 1][0]).toUpperCase()
+        : parts[0].slice(0, 2).toUpperCase();
+    }
+
+    function copyTextFallback(text) {
+      try {
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.setAttribute('readonly', '');
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textarea);
+        showToast('Timetable summary copied to clipboard');
+      } catch (err) {
+        console.warn('Copy failed:', err);
+        showToast('Could not copy automatically in this browser');
+      }
+    }
+
+    function initApp() {
+      // Bottom navigation listeners
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.activeTab = btn.dataset.nav;
+          renderCurrentView();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+
+      // Brand title jumps to Home
+      document.getElementById('brandHomeBtn')?.addEventListener('click', () => {
+        state.activeTab = 'home';
+        renderCurrentView();
+      });
+
+      // Bottom Scan QR check-in button & modal listeners
+      document.getElementById('scanQrBottomBtn')?.addEventListener('click', () => openQrCheckInModal());
+      document.getElementById('closeQrModalBtn')?.addEventListener('click', closeQrCheckInModal);
+      document.getElementById('toggleCameraBtn')?.addEventListener('click', toggleLiveCameraScanner);
+      document.getElementById('qrCheckInModal')?.addEventListener('click', (e) => {
+        if (e.target.id === 'qrCheckInModal') closeQrCheckInModal();
+      });
+      document.getElementById('manualQrCodeForm')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const inputEl = document.getElementById('manualQrInput');
+        if (inputEl) {
+          processScannedQrPayload(inputEl.value);
+          inputEl.value = '';
+        }
+      });
+
+      // Auth modal listeners
+      document.getElementById('loginTriggerBtn')?.addEventListener('click', openAuthModal);
+      document.getElementById('closeAuthModalBtn')?.addEventListener('click', closeAuthModal);
+      document.getElementById('signOutDemoBtn')?.addEventListener('click', signOutDemoUser);
+
+      document.getElementById('authModal')?.addEventListener('click', (e) => {
+        if (e.target.id === 'authModal') closeAuthModal();
+      });
+
+      document.getElementById('customLoginForm')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('demoNameInput')?.value || '';
+        const email = document.getElementById('demoEmailInput')?.value || '';
+        const role = document.getElementById('demoRoleInput')?.value || 'Summit & Workshop Attendee';
+        if (!name.trim() || !email.trim()) return;
+        setDemoUser({ name, email, role });
+      });
+
+      updateHeaderAuthUI();
+      renderCurrentView();
+    }
+
+    window.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
